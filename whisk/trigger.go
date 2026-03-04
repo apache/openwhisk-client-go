@@ -20,10 +20,11 @@ package whisk
 import (
 	"errors"
 	"fmt"
-	"github.com/apache/openwhisk-client-go/wski18n"
 	"net/http"
 	"net/url"
 	"strings"
+
+	"github.com/apache/openwhisk-client-go/wski18n"
 )
 
 type TriggerService struct {
@@ -32,7 +33,7 @@ type TriggerService struct {
 
 type Trigger struct {
 	Namespace    string                 `json:"namespace,omitempty"`
-	Name         string                 `json:"name,omityempty"`
+	Name         string                 `json:"name,omitempty"`
 	Version      string                 `json:"version,omitempty"`
 	ActivationId string                 `json:"activationId,omitempty"`
 	Annotations  KeyValueArr            `json:"annotations,omitempty"`
@@ -72,7 +73,9 @@ func (trigger Trigger) ToHeaderString() string {
 }
 
 // ToSummaryRowString() returns a compound string of required parameters for printing
-//   from CLI command `wsk trigger list`.
+//
+//	from CLI command `wsk trigger list`.
+//
 // ***Method of type Sortable***
 func (trigger Trigger) ToSummaryRowString() string {
 	publishState := wski18n.T("private")
